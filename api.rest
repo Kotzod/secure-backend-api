@@ -1,0 +1,72 @@
+### Variables
+@baseUrl = http://localhost:3000
+@token = <paste_jwt_token_here>
+
+### 1. Home page
+GET {{baseUrl}}/
+
+### Getting all movies
+GET {{baseUrl}}/movies
+
+### 2. Sign up a new user
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "testpass123"
+}
+
+### 3. Login with existing user (john)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "john",
+  "password": "password123"
+}
+
+### 4. Login with wrong password (should fail)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "john",
+  "password": "wrongpassword"
+}
+
+### 5. Get all movies
+GET {{baseUrl}}/movies
+
+### 6. Get all movies by director
+GET {{baseUrl}}/movies?director=spielberg
+
+### 7. Get movie by ID
+GET {{baseUrl}}/movies/1
+
+### 8. Create a new movie (requires auth)
+POST {{baseUrl}}/movies
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Inception",
+  "director": "Christopher Nolan",
+  "year": 2010
+}
+
+### 9. Update a movie (requires auth)
+PUT {{baseUrl}}/movies/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Updated Movie Title",
+  "director": "Updated Director",
+  "year": 2023
+}
+
+### 10. Delete a movie (requires auth)
+DELETE {{baseUrl}}/movies/1
+Authorization: Bearer {{token}}
